@@ -126,7 +126,7 @@ export async function sendWillowbrookMessage(
     }
   }
 
-  // Deterministic Demo Mock Mode simulating Gemini Flash tool calling
+  // Deterministic Demo Mock Mode simulating DeepSeek tool calling
   await new Promise((r) => setTimeout(r, 320))
   const lower = userText.toLowerCase()
   const hoursStatus = getWillowbrookHoursStatus()

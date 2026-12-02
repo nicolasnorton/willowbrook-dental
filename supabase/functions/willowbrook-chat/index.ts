@@ -1,5 +1,5 @@
 // Supabase Edge Function: willowbrook-chat
-// Gemini Flash primary + optional OpenAI gpt-4o-mini fallback.
+// DeepSeek (deepseek-chat, OpenAI-compatible) primary + optional OpenAI gpt-4o-mini fallback (only if OPENAI_API_KEY is set).
 // Enforces fixed Knowledge Base, 911/no-diagnosis rules, GHL calendar booking, and human-review tasks.
 
 const GHL_BASE = 'https://services.leadconnectorhq.com'
@@ -71,11 +71,11 @@ Deno.serve(async (req: Request) => {
   const ghlPit = Deno.env.get('GHL_PIT')?.trim()
   const locationId = Deno.env.get('GHL_LOCATION_ID_WILLOWBROOK')?.trim()
   const calendarId = Deno.env.get('GHL_CALENDAR_ID_WILLOWBROOK')?.trim()
-  const geminiKey = Deno.env.get('GEMINI_API_KEY')?.trim()
+  const deepseekKey = Deno.env.get('DEEPSEEK_API_KEY')?.trim()
   const openaiKey = Deno.env.get('OPENAI_API_KEY')?.trim()
 
   // Fail closed if required secrets are missing
-  if (!ghlPit || !locationId || !calendarId || (!geminiKey && !openaiKey)) {
+  if (!ghlPit || !locationId || !calendarId || (!deepseekKey && !openaiKey)) {
     return jsonResponse({ error: 'Service configuration unavailable' }, 500)
   }
 
@@ -110,32 +110,33 @@ Deno.serve(async (req: Request) => {
     })
   }
 
-  // Primary: Gemini Flash
+  // Primary: DeepSeek (OpenAI-compatible chat completions)
   let replyText: string | null = null
-  if (geminiKey) {
+  if (deepseekKey) {
     try {
-      const gemRes = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(
-          geminiKey
-        )}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: `${SYSTEM_PROMPT}\nApproved KB:\n${JSON.stringify(APPROVED_KB)}` }] },
-            contents: [{ role: 'user', parts: [{ text: message }] }],
-            generationConfig: { temperature: 0.2 },
-          }),
+      const dsRes = await fetch('https://api.deepseek.com/chat/completions', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${deepseekKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: 'deepseek-chat',
+          temperature: 0.2,
+          messages: [
+            { role: 'system', content: `${SYSTEM_PROMPT}\nApproved KB:\n${JSON.stringify(APPROVED_KB)}` },
+            { role: 'user', content: message },
+          ],
+        }),
+      })
+      if (dsRes.ok) {
+        const dsData = (await dsRes.json()) as {
+          choices?: Array<{ message?: { content?: string } }>
         }
-      )
-      if (gemRes.ok) {
-        const gemData = (await gemRes.json()) as {
-          candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>
-        }
-        replyText = gemData.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ?? null
+        replyText = dsData.choices?.[0]?.message?.content?.trim() ?? null
       }
     } catch {
-      // Fall through to OpenAI fallback if configured
+      // Fall through to the optional OpenAI fallback if configured
     }
   }
 

@@ -126,7 +126,7 @@ export default function ChatReceptionist() {
 
           <div className="flex flex-wrap items-center gap-3">
             <span className="glass-card px-3.5 py-1.5 text-[12px] text-white/80">
-              {mockMode ? 'Demo Mock Mode (Tool-Calling Simulation)' : 'Live Gemini + GHL Mode'}
+              {mockMode ? 'Demo Mock Mode (Tool-Calling Simulation)' : 'Live DeepSeek + GHL Mode'}
             </span>
             <label className="inline-flex items-center gap-2 text-[12.5px] text-white/80 cursor-pointer">
               <input

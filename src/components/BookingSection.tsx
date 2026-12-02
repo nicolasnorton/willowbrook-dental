@@ -100,11 +100,12 @@ export default function BookingSection() {
                 <label htmlFor="wb-name" className="block text-[12.5px] text-white/80 mb-1">Full Name</label>
                 <input
                   id="wb-name"
+                  autoComplete="name"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Jordan Lee (example data)"
-                  className="w-full rounded-xl px-4 py-2.5 text-[14px] bg-black/50 text-white border border-white/15 focus:outline-none focus:border-[#f0b4c4]"
+                  className="w-full rounded-xl px-4 py-2.5 text-[14px] bg-black/50 text-white border border-white/15 focus-visible:outline-2 focus-visible:outline-[#f0b4c4] focus-visible:outline-offset-2 focus:border-[#f0b4c4]"
                 />
               </div>
               <div>
@@ -112,11 +113,12 @@ export default function BookingSection() {
                 <input
                   id="wb-phone"
                   type="tel"
+                  autoComplete="tel"
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+15125550199"
-                  className="w-full rounded-xl px-4 py-2.5 text-[14px] bg-black/50 text-white border border-white/15 focus:outline-none focus:border-[#f0b4c4]"
+                  className="w-full rounded-xl px-4 py-2.5 text-[14px] bg-black/50 text-white border border-white/15 focus-visible:outline-2 focus-visible:outline-[#f0b4c4] focus-visible:outline-offset-2 focus:border-[#f0b4c4]"
                 />
               </div>
             </div>
@@ -127,11 +129,12 @@ export default function BookingSection() {
                 <input
                   id="wb-email"
                   type="email"
+                  autoComplete="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="jordan.lee@example.com"
-                  className="w-full rounded-xl px-4 py-2.5 text-[14px] bg-black/50 text-white border border-white/15 focus:outline-none focus:border-[#f0b4c4]"
+                  className="w-full rounded-xl px-4 py-2.5 text-[14px] bg-black/50 text-white border border-white/15 focus-visible:outline-2 focus-visible:outline-[#f0b4c4] focus-visible:outline-offset-2 focus:border-[#f0b4c4]"
                 />
               </div>
               <div>
@@ -140,7 +143,7 @@ export default function BookingSection() {
                   id="wb-reason"
                   value={reason}
                   onChange={(e) => setReason(e.target.value as DentalService)}
-                  className="w-full rounded-xl px-4 py-2.5 text-[14px] bg-[#0d1711] text-white border border-white/15 focus:outline-none focus:border-[#f0b4c4]"
+                  className="w-full rounded-xl px-4 py-2.5 text-[14px] bg-[#0d1711] text-white border border-white/15 focus-visible:outline-2 focus-visible:outline-[#f0b4c4] focus-visible:outline-offset-2 focus:border-[#f0b4c4]"
                 >
                   <option value="exam">Exam</option>
                   <option value="cleaning">Cleaning</option>
@@ -157,7 +160,7 @@ export default function BookingSection() {
                   id="wb-days"
                   value={preferredDays}
                   onChange={(e) => setPreferredDays(e.target.value)}
-                  className="w-full rounded-xl px-4 py-2.5 text-[14px] bg-black/50 text-white border border-white/15 focus:outline-none focus:border-[#f0b4c4]"
+                  className="w-full rounded-xl px-4 py-2.5 text-[14px] bg-black/50 text-white border border-white/15 focus-visible:outline-2 focus-visible:outline-[#f0b4c4] focus-visible:outline-offset-2 focus:border-[#f0b4c4]"
                 />
               </div>
               <div>
@@ -167,7 +170,7 @@ export default function BookingSection() {
                   value={insuranceNote}
                   onChange={(e) => setInsuranceNote(e.target.value)}
                   placeholder="Team verifies manually"
-                  className="w-full rounded-xl px-4 py-2.5 text-[14px] bg-black/50 text-white border border-white/15 focus:outline-none focus:border-[#f0b4c4]"
+                  className="w-full rounded-xl px-4 py-2.5 text-[14px] bg-black/50 text-white border border-white/15 focus-visible:outline-2 focus-visible:outline-[#f0b4c4] focus-visible:outline-offset-2 focus:border-[#f0b4c4]"
                 />
               </div>
             </div>

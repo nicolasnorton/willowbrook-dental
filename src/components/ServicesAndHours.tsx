@@ -1,10 +1,10 @@
 import { Sparkles } from 'lucide-react'
 
 const SERVICES = [
-  { num: '01', name: 'Exams', detail: 'Routine oral examinations for new and returning patients.' },
-  { num: '02', name: 'Cleanings', detail: 'Preventive dental cleanings scheduled in 30- or 60-minute slots.' },
-  { num: '03', name: 'Whitening', detail: 'In-office or take-home whitening consultations.' },
-  { num: '04', name: 'Fillings', detail: 'Standard restorative fillings—no unapproved specialties.' },
+  { name: 'Exams', detail: 'Routine oral examinations for new and returning patients.' },
+  { name: 'Cleanings', detail: 'Preventive dental cleanings scheduled in 30- or 60-minute slots.' },
+  { name: 'Whitening', detail: 'In-office or take-home whitening consultations.' },
+  { name: 'Fillings', detail: 'Standard restorative fillings—no unapproved specialties.' },
 ]
 
 export default function ServicesAndHours() {
@@ -31,8 +31,7 @@ export default function ServicesAndHours() {
             {SERVICES.map((s) => (
               <article key={s.name} className="glass-card p-6 flex flex-col justify-between">
                 <div>
-                  <span className="text-[11px] font-mono tracking-[0.18em] text-[#f0b4c4]/85">{s.num}</span>
-                  <h3 className="mt-3 text-[18px] font-medium text-white">{s.name}</h3>
+                  <h3 className="text-[18px] font-medium text-white">{s.name}</h3>
                   <p className="mt-2 text-[13.5px] font-light text-white/75 leading-relaxed">{s.detail}</p>
                 </div>
               </article>

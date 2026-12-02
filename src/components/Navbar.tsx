@@ -36,6 +36,12 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-full focus:bg-white focus:text-[#1d1418] focus:text-xs focus:font-medium"
+      >
+        Skip to main content
+      </a>
       {/* Dual Disclaimer Bar above the fold on desktop and 390px */}
       <div
         className="w-full px-3 py-1.5 text-center text-[11px] leading-tight text-[#1d1418]"

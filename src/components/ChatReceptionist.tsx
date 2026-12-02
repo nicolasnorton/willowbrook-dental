@@ -205,7 +205,7 @@ export default function ChatReceptionist() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about Friday hours, cleanings, or booking..."
                 aria-label="Chat message"
-                className="flex-1 rounded-full px-4 py-2.5 text-[14px] bg-black/50 text-white border border-white/15 focus:outline-none focus:border-[#f0b4c4]"
+                className="flex-1 rounded-full px-4 py-2.5 text-[14px] bg-black/50 text-white border border-white/15 focus-visible:outline-2 focus-visible:outline-[#f0b4c4] focus-visible:outline-offset-2 focus:border-[#f0b4c4]"
               />
               <button type="submit" disabled={sending} className="btn-pearl !py-2.5 !px-5">
                 Send

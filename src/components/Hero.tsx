@@ -13,8 +13,10 @@ export default function Hero() {
       {/* Ethereal forest-floor moss & wildflower backdrop + volumetric light rays */}
       <div className="absolute inset-0 -z-10" aria-hidden="true">
         <img
-          src="/images/glowinn-moss-hero.jpg"
+          src="/images/glowinn-moss-hero.webp"
           alt=""
+          fetchPriority="high"
+          decoding="sync"
           className="w-full h-full object-cover opacity-70 scale-[1.02]"
         />
         <BotanicalAtmosphere />
@@ -29,24 +31,16 @@ export default function Hero() {
 
       {/* Centered Editorial Hero Stack */}
       <div className="shell flex-1 flex flex-col items-center justify-center text-center py-6 md:py-10">
-        <span
-          className="animate-bloom inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] uppercase tracking-[0.22em] text-[#f0b4c4]"
-          style={{
-            background: 'rgba(13, 21, 16, 0.65)',
-            border: '1px solid rgba(240, 180, 196, 0.28)',
-            backdropFilter: 'blur(12px)',
-          }}
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#f0b4c4]" />
-          Willowbrook Family Dental • Austin, TX
-        </span>
+        <p className="animate-bloom text-[13px] tracking-[0.04em] text-[#f0b4c4]">
+          Willowbrook Family Dental, Austin
+        </p>
 
         <h1
-          className="animate-bloom mt-5 text-[clamp(2.1rem,4.7vw,3.85rem)] font-normal leading-[1.1] tracking-[-0.015em] text-white max-w-3xl"
+          className="animate-bloom mt-3 text-[clamp(2.1rem,4.7vw,3.85rem)] font-normal leading-[1.1] tracking-[-0.015em] text-white max-w-3xl"
           style={{ textShadow: '0 4px 30px rgba(4,10,6,0.72)' }}
         >
           <span className="block text-[0.58em] font-light tracking-[-0.005em] text-white/85 mb-1.5">
-            Quiet Care. Grounded AI Receptionist.
+            Grounded AI Receptionist
           </span>
           Calm Care, Guided Intake.
         </h1>
